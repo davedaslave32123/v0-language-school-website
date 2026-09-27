@@ -1,12 +1,14 @@
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import {
+  BIOLOGIA_CHEMIA_LEVELS,
   ENGLISH_GROUPS_FREQUENCIES,
   ENGLISH_GROUPS_LEVELS,
   LEAD_SOURCES,
   LEAD_SOURCE_LABELS,
   OSMOKLASISTA_BOTTOM_INTERESTS,
   SPANISH_LEVELS,
+  type BiologiaChemiaLevel,
   type EnglishGroupsFrequency,
   type EnglishGroupsLevel,
   type LeadSource,
@@ -105,16 +107,34 @@ export async function POST(request: Request) {
     }
 
     // Maths leads must say who the lesson is for (name + school year / age).
+    // Biology/chemistry leads send the matura student's first name.
     let mathsChildInfo: string | null = null
-    if (leadSource === 'matematyka') {
+    if (leadSource === 'matematyka' || leadSource === 'biologia-chemia') {
       const child = typeof childInfo === 'string' ? childInfo.trim() : ''
       if (!child || child.length > 200) {
         return NextResponse.json(
-          { success: false, error: 'Podaj imię oraz klasę lub wiek dziecka.' },
+          {
+            success: false,
+            error:
+              leadSource === 'biologia-chemia'
+                ? 'Podaj imię maturzysty.'
+                : 'Podaj imię oraz klasę lub wiek dziecka.',
+          },
           { status: 400 }
         )
       }
       mathsChildInfo = child
+    }
+
+    let examLevel: BiologiaChemiaLevel | null = null
+    if (leadSource === 'biologia-chemia') {
+      if (!BIOLOGIA_CHEMIA_LEVELS.includes(level)) {
+        return NextResponse.json(
+          { success: false, error: 'Zaznacz poziom matury.' },
+          { status: 400 }
+        )
+      }
+      examLevel = level as BiologiaChemiaLevel
     }
 
     if (!process.env.RESEND_API_KEY) {
@@ -130,9 +150,10 @@ export async function POST(request: Request) {
 
     const isOsmoklasista = leadSource === 'osmoklasista'
     const isMatematyka = leadSource === 'matematyka'
+    const isBiologiaChemia = leadSource === 'biologia-chemia'
 
     // English keeps its original subject/body; Spanish and english-groups get labelled variants.
-    const subject = isOsmoklasista || isMatematyka
+    const subject = isOsmoklasista || isMatematyka || isBiologiaChemia
       ? `Nowe zgłoszenie (${sourceLabel}) – lekcja próbna od ${name}`
       : leadSource === 'spanish'
         ? `Nowe zgłoszenie (${sourceLabel}) – lekcja próbna od ${name}`
@@ -170,11 +191,18 @@ export async function POST(request: Request) {
     const osmoklasistaSourceTextLine = isOsmoklasista ? `\nJęzyk: ${sourceLabel}` : ''
     const osmoklasistaSourceHtmlLine = isOsmoklasista ? `<p><strong>Język:</strong> ${sourceLabel}</p>` : ''
 
-    const matematykaSourceTextLine = isMatematyka ? `\nPrzedmiot: ${sourceLabel}` : ''
-    const matematykaSourceHtmlLine = isMatematyka ? `<p><strong>Przedmiot:</strong> ${sourceLabel}</p>` : ''
-    const childTextLine = mathsChildInfo ? `\nDziecko (imię i klasa/wiek): ${mathsChildInfo}` : ''
+    const matematykaSourceTextLine =
+      isMatematyka || isBiologiaChemia ? `\nPrzedmiot: ${sourceLabel}` : ''
+    const matematykaSourceHtmlLine =
+      isMatematyka || isBiologiaChemia ? `<p><strong>Przedmiot:</strong> ${sourceLabel}</p>` : ''
+    const childFieldLabel = isBiologiaChemia ? 'Imię maturzysty' : 'Dziecko (imię i klasa/wiek)'
+    const childTextLine = mathsChildInfo ? `\n${childFieldLabel}: ${mathsChildInfo}` : ''
     const childHtmlLine = mathsChildInfo
-      ? `<p><strong>Dziecko (imię i klasa/wiek):</strong> ${mathsChildInfo}</p>`
+      ? `<p><strong>${childFieldLabel}:</strong> ${mathsChildInfo}</p>`
+      : ''
+    const examLevelTextLine = examLevel ? `\nPoziom matury: ${examLevel}` : ''
+    const examLevelHtmlLine = examLevel
+      ? `<p><strong>Poziom matury:</strong> ${examLevel}</p>`
       : ''
 
     const { data, error } = await resend.emails.send({
@@ -185,7 +213,7 @@ export async function POST(request: Request) {
       text:
 `Imię: ${name}${childTextLine}
 Email: ${mail}
-Telefon: ${tel}${sourceTextLine}${osmoklasistaSourceTextLine}${matematykaSourceTextLine}${levelTextLine}${frequencyTextLine}${interestTextLine}
+Telefon: ${tel}${sourceTextLine}${osmoklasistaSourceTextLine}${matematykaSourceTextLine}${levelTextLine}${examLevelTextLine}${frequencyTextLine}${interestTextLine}
 -------------------------
 Zgłoszenie na bezpłatną lekcję próbną.`,
       html: `
@@ -193,7 +221,7 @@ Zgłoszenie na bezpłatną lekcję próbną.`,
         <p><strong>Imię:</strong> ${name}</p>
         ${childHtmlLine}<p><strong>Email:</strong> ${mail}</p>
         <p><strong>Telefon:</strong> ${tel}</p>
-        ${sourceHtmlLine}${osmoklasistaSourceHtmlLine}${matematykaSourceHtmlLine}${levelHtmlLine}${frequencyHtmlLine}${interestHtmlLine}
+        ${sourceHtmlLine}${osmoklasistaSourceHtmlLine}${matematykaSourceHtmlLine}${levelHtmlLine}${examLevelHtmlLine}${frequencyHtmlLine}${interestHtmlLine}
       `,
       tags: [{ name: 'source', value: leadSource }],
     })

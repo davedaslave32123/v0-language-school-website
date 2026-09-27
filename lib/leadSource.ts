@@ -1,4 +1,11 @@
-export const LEAD_SOURCES = ['english', 'spanish', 'english-groups', 'osmoklasista', 'matematyka'] as const
+export const LEAD_SOURCES = [
+  'english',
+  'spanish',
+  'english-groups',
+  'osmoklasista',
+  'matematyka',
+  'biologia-chemia',
+] as const
 export type LeadSource = (typeof LEAD_SOURCES)[number]
 
 export const LEAD_SOURCE_LABELS: Record<LeadSource, string> = {
@@ -7,6 +14,7 @@ export const LEAD_SOURCE_LABELS: Record<LeadSource, string> = {
   'english-groups': 'Angielski – Grupy',
   osmoklasista: 'Egzamin Ósmoklasisty',
   matematyka: 'Matematyka',
+  'biologia-chemia': 'Biologia i chemia',
 }
 
 export const THANK_YOU_PATHS: Record<LeadSource, string> = {
@@ -15,6 +23,7 @@ export const THANK_YOU_PATHS: Record<LeadSource, string> = {
   'english-groups': '/dziekujeangielskigrupy',
   osmoklasista: '/dziekujeangielskiosmoklasista',
   matematyka: '/dziekujematematyka',
+  'biologia-chemia': '/dziekujebiologiachemia',
 }
 
 export const SPANISH_LEVELS = ['Dopiero zaczynam', 'Znam już podstawy'] as const
@@ -36,3 +45,6 @@ export const OSMOKLASISTA_BOTTOM_INTERESTS = [
   'Chcę skonsultować wybór po lekcji próbnej',
 ] as const
 export type OsmoklasistaBottomInterest = (typeof OSMOKLASISTA_BOTTOM_INTERESTS)[number]
+
+export const BIOLOGIA_CHEMIA_LEVELS = ['Matura podstawowa', 'Matura rozszerzona'] as const
+export type BiologiaChemiaLevel = (typeof BIOLOGIA_CHEMIA_LEVELS)[number]

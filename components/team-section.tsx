@@ -4,7 +4,8 @@ import Image from "next/image"
 
 export type Tutor = {
   name: string
-  photo: string
+  photo?: string
+  role?: string
   bio: string
 }
 
@@ -50,7 +51,11 @@ export function TeamSection({
   const gridClassName =
     tutors.length >= 3
       ? "grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto"
-      : "grid sm:grid-cols-2 gap-8 max-w-3xl mx-auto"
+      : tutors.length === 1
+        ? tutors[0]?.photo
+          ? "grid max-w-lg mx-auto"
+          : "grid max-w-3xl mx-auto"
+        : "grid sm:grid-cols-2 gap-8 max-w-3xl mx-auto"
 
   return (
     <section id="zespol" className="py-12 sm:py-16 lg:py-24 bg-muted/30">
@@ -67,20 +72,27 @@ export function TeamSection({
           {tutors.map((tutor, index) => (
             <Card
               key={index}
-              className="bg-card border-0 shadow-lg h-full overflow-hidden py-0 w-[280px] mx-auto sm:w-auto sm:mx-0"
+              className={
+                tutor.photo
+                  ? "bg-card border-0 shadow-lg h-full overflow-hidden py-0 w-[280px] mx-auto sm:w-auto sm:mx-0"
+                  : "bg-card border-0 shadow-lg h-full w-full"
+              }
             >
-              <div className="relative w-full aspect-[4/5] overflow-hidden rounded-t-xl">
-                <Image
-                  src={tutor.photo}
-                  alt={tutor.name}
-                  fill
-                  loading="lazy"
-                  sizes="(max-width: 640px) 280px, (max-width: 1024px) 45vw, 320px"
-                  className="object-cover"
-                />
-              </div>
-              <CardContent className="p-6 text-center space-y-3">
+              {tutor.photo ? (
+                <div className="relative w-full aspect-[4/5] overflow-hidden rounded-t-xl">
+                  <Image
+                    src={tutor.photo}
+                    alt={tutor.name}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 640px) 280px, (max-width: 1024px) 45vw, 320px"
+                    className="object-cover"
+                  />
+                </div>
+              ) : null}
+              <CardContent className={tutor.photo ? "p-6 text-center space-y-3" : "p-6 sm:p-8 text-center space-y-3"}>
                 <h3 className="font-serif text-xl font-bold text-foreground">{tutor.name}</h3>
+                {tutor.role ? <p className="text-sm font-medium text-primary leading-snug">{tutor.role}</p> : null}
                 {showBios ? <p className="text-muted-foreground leading-relaxed">{tutor.bio}</p> : null}
               </CardContent>
             </Card>
