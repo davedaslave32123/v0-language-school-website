@@ -62,15 +62,15 @@ const TEAM_HEADING = "Poznaj mój zespół – dzięki niemu polubisz francuski"
 const TEAM_INTRO =
   "Nie działam sama! Stworzyłam zespół wyjątkowych lektorek, które dzielą moją filozofię pracy. To nie są surowi nauczyciele z czerwonym długopisem. To empatyczne partnerki w rozmowie, które wiedzą, jak stworzyć bezstresową atmosferę i pomóc Ci otworzyć się na język."
 
-// Add `photo: "/images/francuski/tutors/<name>.jpg"` once the photos arrive;
-// the cards switch to the photo layout automatically.
 const TUTORS: Tutor[] = [
   {
     name: "Basia",
+    photo: "/images/francuski/tutors/basia.jpg",
     bio: "Absolwentka psychologii i kulturoznawstwa na Uniwersytecie Warszawskim, obecnie studentka malarstwa w Hamburgu. Francuski towarzyszy jej od lat – ukończyła klasę dwujęzyczną, zdała maturę dwujęzyczną oraz certyfikat DELF B2, jest finalistką olimpiady z języka francuskiego i studiowała psychologię na paryskim Uniwersytecie Paris-Nanterre. Jako miłośniczka sztuki, literatury i kina traktuje język jako pomost do odkrywania świata, a dzięki wykształceniu psychologicznemu tworzy na zajęciach przestrzeń pełną empatii, ciekawości i pełnej wyrozumiałości.",
   },
   {
     name: "Emilia",
+    photo: "/images/francuski/tutors/emilia.jpg",
     bio: "Studentka medycyny i absolwentka klasy dwujęzycznej z językiem francuskim. Swoje umiejętności szlifuje w praktyce – regularnie podróżuje do Francji i odbywa tam praktyki zawodowe, dzięki czemu doskonale zna żywy, codzienny język. Łączy świetne przygotowanie merytoryczne z otwartością i spokojem, pokazując, że w nauce i rozmowie najważniejsza jest komunikacja i odwaga, a nie perfekcyjna gramatyka.",
   },
 ]
