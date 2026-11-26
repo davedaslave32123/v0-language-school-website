@@ -4,6 +4,7 @@ import {
   BIOLOGIA_CHEMIA_LEVELS,
   ENGLISH_GROUPS_FREQUENCIES,
   ENGLISH_GROUPS_LEVELS,
+  FRENCH_LEVELS,
   LEAD_SOURCES,
   LEAD_SOURCE_LABELS,
   OSMOKLASISTA_BOTTOM_INTERESTS,
@@ -11,6 +12,7 @@ import {
   type BiologiaChemiaLevel,
   type EnglishGroupsFrequency,
   type EnglishGroupsLevel,
+  type FrenchLevel,
   type LeadSource,
   type OsmoklasistaBottomInterest,
   type SpanishLevel,
@@ -67,6 +69,10 @@ export async function POST(request: Request) {
       }
       spanishLevel = level as SpanishLevel
     }
+
+    // French leads may optionally declare a level; anything else is ignored.
+    const frenchLevel: FrenchLevel | null =
+      leadSource === 'french' && FRENCH_LEVELS.includes(level) ? (level as FrenchLevel) : null
 
     // English-groups leads must declare level + frequency.
     let groupsLevel: EnglishGroupsLevel | null = null
@@ -155,7 +161,7 @@ export async function POST(request: Request) {
     // English keeps its original subject/body; Spanish and english-groups get labelled variants.
     const subject = isOsmoklasista || isMatematyka || isBiologiaChemia
       ? `Nowe zgłoszenie (${sourceLabel}) – lekcja próbna od ${name}`
-      : leadSource === 'spanish'
+      : leadSource === 'spanish' || leadSource === 'french'
         ? `Nowe zgłoszenie (${sourceLabel}) – lekcja próbna od ${name}`
         : leadSource === 'english-groups'
           ? `Nowe zgłoszenie (${sourceLabel}) – lekcja próbna od ${name}`
@@ -163,12 +169,16 @@ export async function POST(request: Request) {
 
     const levelTextLine = spanishLevel
       ? `\nPoziom: ${spanishLevel}`
-      : groupsLevel
+      : frenchLevel
+        ? `\nPoziom: ${frenchLevel}`
+        : groupsLevel
         ? `\nPoziom: ${groupsLevel}`
         : ''
     const levelHtmlLine = spanishLevel
       ? `<p><strong>Poziom:</strong> ${spanishLevel}</p>`
-      : groupsLevel
+      : frenchLevel
+        ? `<p><strong>Poziom:</strong> ${frenchLevel}</p>`
+        : groupsLevel
         ? `<p><strong>Poziom:</strong> ${groupsLevel}</p>`
         : ''
     const frequencyTextLine = groupsFrequency ? `\nCzęstotliwość: ${groupsFrequency}` : ''
@@ -176,9 +186,11 @@ export async function POST(request: Request) {
       ? `<p><strong>Częstotliwość:</strong> ${groupsFrequency}</p>`
       : ''
     const sourceTextLine =
-      leadSource === 'spanish' || leadSource === 'english-groups' ? `\nJęzyk: ${sourceLabel}` : ''
+      leadSource === 'spanish' || leadSource === 'english-groups' || leadSource === 'french'
+        ? `\nJęzyk: ${sourceLabel}`
+        : ''
     const sourceHtmlLine =
-      leadSource === 'spanish' || leadSource === 'english-groups'
+      leadSource === 'spanish' || leadSource === 'english-groups' || leadSource === 'french'
         ? `<p><strong>Język:</strong> ${sourceLabel}</p>`
         : ''
 

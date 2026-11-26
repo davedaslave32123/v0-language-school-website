@@ -5,6 +5,7 @@ export const LEAD_SOURCES = [
   'osmoklasista',
   'matematyka',
   'biologia-chemia',
+  'french',
 ] as const
 export type LeadSource = (typeof LEAD_SOURCES)[number]
 
@@ -15,6 +16,7 @@ export const LEAD_SOURCE_LABELS: Record<LeadSource, string> = {
   osmoklasista: 'Egzamin Ósmoklasisty',
   matematyka: 'Matematyka',
   'biologia-chemia': 'Biologia i chemia',
+  french: 'Francuski',
 }
 
 export const THANK_YOU_PATHS: Record<LeadSource, string> = {
@@ -24,6 +26,7 @@ export const THANK_YOU_PATHS: Record<LeadSource, string> = {
   osmoklasista: '/dziekujeangielskiosmoklasista',
   matematyka: '/dziekujematematyka',
   'biologia-chemia': '/dziekujebiologiachemia',
+  french: '/dziekujefrancuski',
 }
 
 export const SPANISH_LEVELS = ['Dopiero zaczynam', 'Znam już podstawy'] as const
@@ -48,3 +51,7 @@ export type OsmoklasistaBottomInterest = (typeof OSMOKLASISTA_BOTTOM_INTERESTS)[
 
 export const BIOLOGIA_CHEMIA_LEVELS = ['Matura podstawowa', 'Matura rozszerzona'] as const
 export type BiologiaChemiaLevel = (typeof BIOLOGIA_CHEMIA_LEVELS)[number]
+
+// Optional on the French form: the visitor may skip it.
+export const FRENCH_LEVELS = ['Zaczynam od zera', 'Mam pierwsze kroki za sobą'] as const
+export type FrenchLevel = (typeof FRENCH_LEVELS)[number]

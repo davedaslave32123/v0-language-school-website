@@ -95,6 +95,18 @@
   --ring: var(--brand-spanish-yellow);
 }
 
+/* French landing pages: blue becomes the main color and red the accent.
+   Scoped to .french-theme so the other pages keep red as primary. */
+.french-theme {
+  --primary: var(--brand-blue);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: var(--brand-red);
+  --secondary-foreground: oklch(1 0 0);
+  --accent: var(--brand-blue);
+  --accent-foreground: oklch(1 0 0);
+  --ring: var(--brand-blue);
+}
+
 @theme inline {
   --color-brand-red: var(--brand-red);
   --color-brand-blue: var(--brand-blue);
@@ -180,6 +192,13 @@
     background: radial-gradient(ellipse 800px 400px at 20% 30%, oklch(0.55 0.22 27 / 0.1) 0%, transparent 50%),
       radial-gradient(ellipse 600px 300px at 80% 70%, oklch(0.8 0.16 90 / 0.16) 0%, transparent 50%),
       radial-gradient(ellipse 400px 200px at 50% 90%, oklch(0.8 0.16 90 / 0.1) 0%, transparent 50%);
+  }
+
+  /* French pages: lean the background tints toward blue. */
+  .french-theme .grid-pattern::before {
+    background: radial-gradient(ellipse 800px 400px at 20% 30%, oklch(0.52 0.18 260 / 0.14) 0%, transparent 50%),
+      radial-gradient(ellipse 600px 300px at 80% 70%, oklch(0.55 0.22 27 / 0.07) 0%, transparent 50%),
+      radial-gradient(ellipse 400px 200px at 50% 90%, oklch(0.52 0.18 260 / 0.1) 0%, transparent 50%);
   }
 
   .text-3d {
@@ -276,6 +295,15 @@
 
   .spanish-theme .dynamic-shape-2 {
     background: linear-gradient(45deg, oklch(0.8 0.16 90 / 0.24), oklch(0.55 0.22 27 / 0.15));
+  }
+
+  /* French pages: blue-led floating shapes. */
+  .french-theme .dynamic-shape-1 {
+    background: linear-gradient(135deg, oklch(0.52 0.18 260 / 0.24), oklch(0.52 0.18 260 / 0.12));
+  }
+
+  .french-theme .dynamic-shape-2 {
+    background: linear-gradient(45deg, oklch(0.52 0.18 260 / 0.2), oklch(0.55 0.22 27 / 0.1));
   }
 
   @keyframes float {

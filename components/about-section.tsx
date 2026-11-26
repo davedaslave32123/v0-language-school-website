@@ -41,6 +41,7 @@ export function AboutSection({
   points = reasons,
   closing = DEFAULT_CLOSING,
   imagePriority = true,
+  imageAlt = "Aga - lektorka języka angielskiego",
 }: {
   imageAfterTextOnMobile?: boolean
   intro?: string
@@ -48,6 +49,7 @@ export function AboutSection({
   points?: AboutPoint[]
   closing?: string
   imagePriority?: boolean
+  imageAlt?: string
 }) {
   return (
     <section id="o-mnie" className="py-12 sm:py-16 lg:py-24 bg-background grid-pattern">
@@ -59,7 +61,7 @@ export function AboutSection({
               <div className="relative w-full aspect-[4/5]">
                 <Image
                   src="/images/aga-dots.jpg"
-                  alt="Aga - lektorka języka angielskiego"
+                  alt={imageAlt}
                   fill
                   priority={imagePriority}
                   sizes="(max-width: 1024px) 92vw, 45vw"
