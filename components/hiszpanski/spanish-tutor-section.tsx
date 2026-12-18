@@ -26,6 +26,7 @@ const TUTORS: SpanishTutor[] = [
   },
   {
     key: "agnieszka",
+    photo: "/images/hiszpanski/tutor-agnieszka.jpg",
     alt: "Agnieszka - lektorka języka hiszpańskiego",
     title: "Agnieszka – Certyfikat DELE C1 i hiszpański od 12. roku życia.",
     paragraphs: [
